@@ -1,0 +1,332 @@
+.report-intake {
+  max-width: 1050px;
+  margin: 0 auto;
+  color: #334155;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.intake-shell .content {
+  max-width: 1150px;
+  padding: 28px 24px 44px;
+}
+.intake-shell .sidebar .demo-label {
+  display: none;
+}
+.intake-shell .sidebar .nav {
+  margin-top: 24px;
+}
+.intake-heading h1,
+.report-intake h1 {
+  font-size: var(--page-title);
+  font-weight: 700;
+  margin: 14px 0 8px;
+  line-height: 1.3;
+}
+.intake-heading p {
+  font-size: 16px;
+  color: #475569;
+  margin: 0 0 8px;
+}
+.intake-heading small {
+  font-size: 14px;
+  color: #475569;
+}
+.intake-demo {
+  display: inline-block;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #dfe6f0;
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.intake-sample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0;
+  color: #475569;
+  font-size: 14px;
+}
+.intake-card {
+  padding: var(--panel-padding);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.report-intake h2 {
+  font-size: var(--section-title);
+  line-height: 1.4;
+  margin: 0 0 24px;
+  font-weight: 650;
+}
+.report-intake h3 {
+  font-size: 18px;
+  margin: 6px 0;
+  font-weight: 600;
+}
+.report-intake h3 small {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+  margin-left: 12px;
+}
+.intake-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.intake-steps button {
+  border: 1px solid #dfe6f0;
+  background: #ffffff;
+  color: #475569;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 48px;
+  border-radius: 6px;
+}
+.intake-steps button span {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+}
+.intake-steps .current button {
+  background: #edf3ff;
+  border-color: #2563eb;
+  color: #19489d;
+  box-shadow: inset 0 -2px #2563eb;
+}
+.intake-steps .current span {
+  background: #2563eb;
+  color: white;
+}
+.intake-steps .complete button {
+  color: #167044;
+  border-color: #dfe6f0;
+}
+.intake-steps button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.intake-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.intake-wide {
+  grid-column: 1/-1;
+}
+.intake-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.intake-field > span > b {
+  color: #b42338;
+}
+.report-intake input,
+.report-intake select,
+.report-intake textarea {
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #dfe6f0;
+  color: #334155;
+  border-radius: 6px;
+}
+.report-intake textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+.report-intake input::placeholder,
+.report-intake textarea::placeholder {
+  color: #475569;
+}
+.intake-field small,
+.intake-help {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #475569;
+  margin: 0;
+}
+.intake-check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.intake-check input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+}
+.intake-actions {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid #dfe6f0;
+  padding-top: 22px;
+  margin-top: 26px;
+}
+.report-intake button.intake-primary,
+.report-intake button.intake-secondary {
+  font-size: 16px;
+  min-height: 46px;
+  line-height: 1.5;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.intake-primary {
+  border: 1px solid transparent;
+
+  background: #19489d;
+  color: white;
+}
+.intake-secondary {
+  border: 1px solid #dfe6f0;
+  background: #ffffff;
+  color: #334155;
+}
+.report-intake button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.intake-link {
+  border: 0;
+  background: none;
+  color: #475569;
+  font-size: 16px;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.intake-list-link {
+  display: block;
+  margin-top: 18px;
+}
+.intake-error-summary,
+.intake-storage-note {
+  padding: 16px;
+  color: #b42338;
+  border: 1px solid #dfe6f0;
+  background: #ffffff;
+  border-radius: 6px;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+.intake-error-summary ul {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+.intake-error {
+  color: #b42338 !important;
+}
+.intake-documents p {
+  margin: 0 0 20px;
+}
+.intake-empty,
+.intake-receipt {
+  border: 1px dashed #dfe6f0;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 18px 0;
+  color: #475569;
+}
+.intake-receipt {
+  background: #ffffff;
+  border-style: solid;
+}
+.intake-receipt span {
+  font-size: 14px;
+}
+.intake-review dl {
+  margin: 0;
+}
+.intake-review dl > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dfe6f0;
+}
+.intake-review dt {
+  color: #475569;
+}
+.intake-review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.intake-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+.intake-success {
+  margin-top: 24px;
+}
+.success-symbol {
+  display: grid;
+  place-items: center;
+  background: #f4f7fc;
+  color: #167044;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+@media (max-width: 900px) {
+  .intake-grid {
+    grid-template-columns: 1fr;
+  }
+  .intake-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intake-review dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+.intake-heading h1 {
+  color: #164699;
+  position: relative;
+  padding-bottom: 14px;
+}
+.intake-heading h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 92px;
+  height: 4px;
+  background: linear-gradient(90deg, #244d9f 0 62%, #dc3048 62%);
+}
