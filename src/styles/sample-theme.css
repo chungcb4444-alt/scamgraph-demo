@@ -1392,7 +1392,8 @@
     color: #ffffff;
   }
   :root[data-theme="dark"] .sample-message h1 span {
-    background-image: linear-gradient(90deg, #60a5fa, #67e8f9);
+    background: none;
+    color: #60a5fa;
   }
   :root[data-theme="dark"] .tracer-board {
     background: #0f172a8c;
