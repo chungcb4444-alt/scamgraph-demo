@@ -32,20 +32,94 @@
 }
 
 .graph-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
   gap: 10px;
   padding: 12px 16px;
 }
 
-.explorer-toolbar > input {
+.graph-toolbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #d7e3f7;
+  background: #172033;
+  border: 1px solid #34445d;
+  border-radius: 7px;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.graph-toolbar-toggle:hover {
+  color: #ffffff;
+  background: #22304a;
+  border-color: #6588bd;
+}
+
+.graph-toolbar-toggle:active {
+  transform: translateY(1px);
+}
+
+.graph-toolbar-toggle:focus-visible {
+  outline: 2px solid var(--blue, #1e4c9a);
+  outline-offset: 2px;
+}
+
+.graph-toolbar-toggle svg {
+  transition: transform 0.24s ease;
+}
+
+.graph-toolbar.is-collapsed .graph-toolbar-toggle svg {
+  transform: rotate(180deg);
+}
+
+.graph-toolbar-collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  min-width: 0;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.24s ease,
+    opacity 0.18s ease,
+    visibility 0s;
+}
+
+.graph-toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.graph-toolbar.is-collapsed .graph-toolbar-collapsible {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.24s ease,
+    opacity 0.18s ease,
+    visibility 0s linear 0.24s;
+}
+
+.explorer-toolbar .graph-toolbar-controls > input {
   flex: 1 1 240px;
   min-width: 180px;
   margin: 0;
 }
 
-.explorer-toolbar > select {
+.explorer-toolbar .graph-toolbar-controls > select {
   width: auto;
   max-width: 210px;
   margin: 0;
@@ -189,6 +263,7 @@
   cursor: grab;
   touch-action: none;
   user-select: none;
+  transition: height 0.24s ease;
 }
 
 .relationship-map.is-panning {
@@ -581,6 +656,18 @@
   border-color: #46608c;
 }
 
+:root[data-theme="dark"] .link-explorer .graph-toolbar-toggle {
+  color: #c1cde1;
+  background: #0c1322;
+  border-color: #34445d;
+}
+
+:root[data-theme="dark"] .link-explorer .graph-toolbar-toggle:hover {
+  color: #ffffff;
+  background: #182640;
+  border-color: #6588bd;
+}
+
 :root[data-theme="dark"] .link-explorer .map-node.t-account .node-box {
   stroke: #46608c;
 }
@@ -626,7 +713,7 @@
     grid-template-columns: minmax(0, 1fr) 280px;
   }
 
-  .explorer-toolbar > select {
+  .explorer-toolbar .graph-toolbar-controls > select {
     max-width: 180px;
   }
 }
@@ -638,5 +725,15 @@
 
   .zoom-actions {
     margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-toolbar-toggle,
+  .graph-toolbar-toggle svg,
+  .graph-toolbar-collapsible,
+  .graph-toolbar.is-collapsed .graph-toolbar-collapsible,
+  .relationship-map {
+    transition: none;
   }
 }

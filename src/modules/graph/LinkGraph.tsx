@@ -166,6 +166,7 @@ export default function LinkGraph({
   const [hover, setHover] = useState("")
   const [isolate, setIsolate] = useState(false)
   const [showLabels, setShowLabels] = useState(true)
+  const [toolbarCollapsed, setToolbarCollapsed] = useState(false)
   const [offsets, setOffsets] = useState<Record<string, { x: number; y: number }>>({})
   const [view, setView] = useState<View>({ x: 0, y: 0, w: 1000, h: CANVAS_H })
   const [size, setSize] = useState({ w: 1000, h: CANVAS_H })
@@ -764,66 +765,103 @@ export default function LinkGraph({
         Thử tải riêng 1.000 phản ánh · không lưu vào dữ liệu demo, không lập hồ
         sơ từ thử tải
       </label>
-      <div className="explorer-toolbar card graph-toolbar">
-        <input
-          aria-label="Tìm thực thể hoặc phản ánh"
-          placeholder="Tìm tài khoản, điện thoại, website, tên hoặc mã PA..."
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            resetView()
-          }}
-        />
-        <select
-          aria-label="Loại thực thể"
-          value={type}
-          onChange={(e) => {
-            setType(e.target.value)
-            resetView()
-          }}
-        >
-          <option value="all">Tất cả thực thể</option>
-          <option value="account">Tài khoản ngân hàng</option>
-          <option value="phone">Số điện thoại</option>
-          <option value="website">Website</option>
-          <option value="name">Tên đối tượng</option>
-        </select>
-        <select
-          aria-label="Gom nhóm phản ánh"
-          value={grouping}
-          onChange={(e) => {
-            setGrouping(e.target.value)
-            resetView()
-          }}
-        >
-          <option value="behavior">Nhóm theo loại hành vi</option>
-          <option value="day">Nhóm theo ngày tiếp nhận</option>
-        </select>
+      <div
+        className={`explorer-toolbar card graph-toolbar ${toolbarCollapsed ? "is-collapsed" : ""}`}
+      >
         <button
-          className={`btn btn-secondary ${isolate ? "is-on" : ""}`}
-          disabled={!selected}
-          title="Làm mờ các nút và cạnh không liên quan tới lựa chọn"
-          onClick={() => setIsolate((v) => !v)}
+          type="button"
+          className="graph-toolbar-toggle"
+          aria-label={toolbarCollapsed ? "Mở rộng thanh công cụ" : "Thu gọn thanh công cụ"}
+          aria-expanded={!toolbarCollapsed}
+          aria-controls="graph-toolbar-controls"
+          title={toolbarCollapsed ? "Mở rộng thanh công cụ" : "Thu gọn thanh công cụ"}
+          onClick={() => setToolbarCollapsed((value) => !value)}
         >
-          Cô lập nhánh
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m11 17-5-5 5-5" />
+            <path d="m18 17-5-5 5-5" />
+          </svg>
         </button>
-        <label className="inline-check">
-          <input
-            type="checkbox"
-            checked={showLabels}
-            onChange={(e) => setShowLabels(e.target.checked)}
-          />
-          Hiện nhãn
-        </label>
-        <div className="zoom-actions">
-          <button aria-label="Thu nhỏ" onClick={() => zoomBy(-0.15)}>
-            −
-          </button>
-          <span className="zoom-value">{Math.round((size.w / view.w) * 100)}%</span>
-          <button aria-label="Phóng to" onClick={() => zoomBy(0.15)}>
-            ＋
-          </button>
-          <button onClick={fit}>Vừa màn hình</button>
+        <div
+          className="graph-toolbar-collapsible"
+          id="graph-toolbar-controls"
+          aria-hidden={toolbarCollapsed}
+          inert={toolbarCollapsed}
+        >
+          <div className="graph-toolbar-controls">
+            <input
+              aria-label="Tìm thực thể hoặc phản ánh"
+              placeholder="Tìm tài khoản, điện thoại, website, tên hoặc mã PA..."
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                resetView()
+              }}
+            />
+            <select
+              aria-label="Loại thực thể"
+              value={type}
+              onChange={(e) => {
+                setType(e.target.value)
+                resetView()
+              }}
+            >
+              <option value="all">Tất cả thực thể</option>
+              <option value="account">Tài khoản ngân hàng</option>
+              <option value="phone">Số điện thoại</option>
+              <option value="website">Website</option>
+              <option value="name">Tên đối tượng</option>
+            </select>
+            <select
+              aria-label="Gom nhóm phản ánh"
+              value={grouping}
+              onChange={(e) => {
+                setGrouping(e.target.value)
+                resetView()
+              }}
+            >
+              <option value="behavior">Nhóm theo loại hành vi</option>
+              <option value="day">Nhóm theo ngày tiếp nhận</option>
+            </select>
+            <button
+              className={`btn btn-secondary ${isolate ? "is-on" : ""}`}
+              disabled={!selected}
+              title="Làm mờ các nút và cạnh không liên quan tới lựa chọn"
+              onClick={() => setIsolate((v) => !v)}
+            >
+              Cô lập nhánh
+            </button>
+            <label className="inline-check">
+              <input
+                type="checkbox"
+                checked={showLabels}
+                onChange={(e) => setShowLabels(e.target.checked)}
+              />
+              Hiện nhãn
+            </label>
+            <div className="zoom-actions">
+              <button aria-label="Thu nhỏ" onClick={() => zoomBy(-0.15)}>
+                −
+              </button>
+              <span className="zoom-value">
+                {Math.round((size.w / view.w) * 100)}%
+              </span>
+              <button aria-label="Phóng to" onClick={() => zoomBy(0.15)}>
+                ＋
+              </button>
+              <button onClick={fit}>Vừa màn hình</button>
+            </div>
+          </div>
         </div>
       </div>
       <div className="graph-counts">
@@ -871,7 +909,7 @@ export default function LinkGraph({
             <svg
               ref={svgRef}
               className={`relationship-map ${panning ? "is-panning" : ""}`}
-              height={CANVAS_H}
+              style={{ height: toolbarCollapsed ? CANVAS_H + 72 : CANVAS_H }}
               viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
               aria-label="Sơ đồ quan hệ có nguồn"
               role="group"

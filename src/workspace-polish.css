@@ -537,7 +537,7 @@
 .app-shell .explorer-details .source-evidence small {
   font-size: 13px;
 }
-.app-shell .explorer-toolbar > select {
+.app-shell .explorer-toolbar .graph-toolbar-controls > select {
   font-size: 15px;
 }
 .app-shell .zoom-actions button,
