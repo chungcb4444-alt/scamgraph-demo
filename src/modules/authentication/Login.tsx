@@ -334,10 +334,11 @@ export default function Login({
                         key={`${kind}${suffix}`}
                         id={`tracer-arr-${kind}${suffix}`}
                         viewBox="0 0 10 10"
-                        refX="8.5"
+                        refX="9"
                         refY="5"
-                        markerWidth={suffix ? 6.5 : 6}
-                        markerHeight={suffix ? 6.5 : 6}
+                        markerUnits="userSpaceOnUse"
+                        markerWidth={suffix ? 11 : 10}
+                        markerHeight={suffix ? 11 : 10}
                         orient="auto"
                       >
                         <path
@@ -427,7 +428,7 @@ export default function Login({
                   return (
                     <g
                       key={node.id}
-                      className={`graph-node node-${node.type} ${selected ? "is-selected" : ""} ${connected ? "" : "is-dim"}`}
+                      className={`tracer-entity node-${node.type} ${selected ? "is-selected" : ""} ${connected ? "" : "is-dim"}`}
                       transform={`translate(${node.x},${node.y})`}
                       role="button"
                       tabIndex={0}

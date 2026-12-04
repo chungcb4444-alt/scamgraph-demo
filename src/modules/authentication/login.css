@@ -190,7 +190,7 @@ div.access-page {
   color: #f1f5f9;
   padding: 0;
   backdrop-filter: none;
-  animation: none;
+  animation: tracerBoardFloat 6s ease-in-out infinite;
 }
 :root[data-theme="dark"] .access-page .tracer-board {
   background: #0c1322;
@@ -340,7 +340,7 @@ div.access-page {
   stroke-width: 1.8;
 }
 .access-page .tracer-edge-line.is-dim {
-  opacity: 0.24;
+  opacity: 0.38;
 }
 .access-page .edge-dashed-flow {
   animation: edgeFlow 1.8s linear infinite;
@@ -396,50 +396,50 @@ div.access-page {
 }
 
 /* Nodes */
-.access-page .graph-node {
+.access-page .tracer-entity {
   cursor: pointer;
   outline: none;
   transition: opacity 0.15s ease;
 }
-.access-page .graph-node.is-dim {
+.access-page .tracer-entity.is-dim {
   opacity: 0.34;
 }
-.access-page .graph-node:hover,
-.access-page .graph-node:focus-visible {
+.access-page .tracer-entity:hover,
+.access-page .tracer-entity:focus-visible {
   opacity: 1;
 }
-.access-page .graph-node.node-account {
+.access-page .tracer-entity.node-account {
   --nc: #38bdf8;
   color: #38bdf8;
 }
-.access-page .graph-node.node-report {
+.access-page .tracer-entity.node-report {
   --nc: #cbd5e1;
   color: #cbd5e1;
 }
-.access-page .graph-node.node-phone {
+.access-page .tracer-entity.node-phone {
   --nc: #2dd4bf;
   color: #2dd4bf;
 }
-.access-page .graph-node.node-person {
+.access-page .tracer-entity.node-person {
   --nc: #fbbf24;
   color: #fbbf24;
 }
-.access-page .graph-node.node-website {
+.access-page .tracer-entity.node-website {
   --nc: #818cf8;
   color: #818cf8;
 }
-.access-page .graph-node .node-circle {
+.access-page .tracer-entity .node-circle {
   fill: #0f172a;
   stroke: var(--nc);
   stroke-width: 1.7;
 }
-.access-page .graph-node.is-selected .node-circle {
+.access-page .tracer-entity.is-selected .node-circle {
   stroke: #ffffff;
   stroke-width: 2.4;
   filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
 }
-.access-page .graph-node:hover .node-circle,
-.access-page .graph-node:focus-visible .node-circle {
+.access-page .tracer-entity:hover .node-circle,
+.access-page .tracer-entity:focus-visible .node-circle {
   stroke: #ffffff;
   stroke-width: 2.2;
 }
@@ -450,7 +450,7 @@ div.access-page {
   font-family:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-.access-page .graph-node.is-selected .node-label {
+.access-page .tracer-entity.is-selected .node-label {
   font-weight: 600;
 }
 .access-page .node-sub {
@@ -973,6 +973,15 @@ div.access-page {
     opacity: 1;
   }
 }
+@keyframes tracerBoardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
 
 /* Responsive */
 @media (max-width: 960px) {
@@ -1002,6 +1011,7 @@ div.access-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .access-page .tracer-board,
   .access-page .scanner-line,
   .access-page .radar-ring,
   .access-page .node-ping,
